@@ -1,4 +1,4 @@
-![CI/CD](https://github.com/OlgaSleptsova/DOM1/workflows/CI%2FCD/badge.svg)
+![CI](https://github.com/OlgaSleptsova/DOM1/actions/workflows/web.yml/badge.svg)
 [Руководство по настройке Webpack](https://webpack.js.org/guides/)
 [Руководство по настройке GitHub Actions](https://docs.github.com/en/actions/quickstart)
 
