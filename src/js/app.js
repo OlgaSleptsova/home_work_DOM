@@ -1,30 +1,39 @@
-import icon from './goblin.png';
+import icon from "./goblin.png";
 
-
-document.addEventListener('DOMContentLoaded',()=>{function createGoblin (){
-    const p = document.querySelectorAll('.circle')
-  
-  for (let t of p){
-  if (t.hasChildNodes()) {
-
-   const s = document.querySelector('img')
-
-   t.removeChild(s)
-
-  
-} }
-
-  
-  var word = p[Math.floor(Math.random() * p.length)]
-  
-
-
-  let f = document.createElement('img')
-  const myIcon = new Image();
-  myIcon.src = icon
-  
-
-  word.append(myIcon)
+function createHTMLElement(selector) {
+  const contener = document.querySelector(selector);
+  for (let i = 1; i <= 16; i++) {
+    let circle = document.createElement("div");
+    circle.classList = "circle";
+    contener.appendChild(circle);
+  }
 }
 
-setInterval(createGoblin,1000)})
+function removeElement(elements) {
+  for (let element of elements) {
+    if (element.hasChildNodes()) {
+      const child_element = document.querySelector("img");
+
+      element.removeChild(child_element);
+    }
+  }
+}
+
+function createGoblin() {
+  const circles = document.querySelectorAll(".circle");
+  removeElement(circles);
+  const circle = circles[Math.floor(Math.random() * circles.length)];
+  let index = "";
+  do {
+    const goblin = new Image();
+    goblin.src = icon;
+    circle.append(goblin);
+    index = circle;
+  } while (index != circle);
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  createHTMLElement(".game-container");
+
+  setInterval(createGoblin, 1000);
+});
