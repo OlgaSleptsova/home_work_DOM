@@ -21,15 +21,17 @@ function removeElement(elements) {
 
 function createGoblin() {
   const circles = document.querySelectorAll(".circle");
-  removeElement(circles);
-  const circle = circles[Math.floor(Math.random() * circles.length)];
-  let index = "";
+  let newindex = circles[Math.floor(Math.random() * circles.length)];
+
+  let index = null;
   do {
+    removeElement(circles);
+    let newindex = circles[Math.floor(Math.random() * circles.length)];
     const goblin = new Image();
     goblin.src = icon;
-    circle.append(goblin);
-    index = circle;
-  } while (index != circle);
+    newindex.append(goblin);
+    index = newindex;
+  } while (index !== newindex);
 }
 
 document.addEventListener("DOMContentLoaded", () => {
