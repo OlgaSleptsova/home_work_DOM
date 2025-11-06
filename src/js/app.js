@@ -1,12 +1,19 @@
 import icon from "./goblin.png";
+//import icon2 from "./molot.png";
 
 function createHTMLElement(selector) {
   const contener = document.querySelector(selector);
   for (let i = 1; i <= 16; i++) {
     let circle = document.createElement("div");
     circle.classList = "circle";
+   
     contener.appendChild(circle);
+    
   }
+
+
+  
+  
 }
 
 function removeElement(elements) {
@@ -33,8 +40,45 @@ function createGoblin() {
   } while (index !== newindex);
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-  createHTMLElement(".game-container");
 
-  setInterval(createGoblin, 1000);
-});
+
+function removeGoblin(select,interval){
+  const selector=document.querySelector(select)
+  let dead = document.getElementById("dead")
+  let lost = document.getElementById("lost")
+  selector.addEventListener('click',(event) =>{
+  if(event.target.tagName == "IMG"){
+  dead.textContent =Number(dead.textContent)+1
+}
+  else{
+  lost.textContent =Number(lost.textContent)+1
+  }
+  
+  if (lost.textContent>=5){
+  clearInterval(interval),
+  alert("Конец игры");
+ 
+  }
+  
+                })
+
+}
+
+
+
+document.addEventListener("DOMContentLoaded", () => {
+  
+  createHTMLElement(".game-container");
+ 
+
+  let id =setInterval(createGoblin, 1000);
+  
+  removeGoblin('.game-container',id);
+
+ 
+
+  
+  })
+
+
+ 

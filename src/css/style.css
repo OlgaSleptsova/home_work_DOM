@@ -14,4 +14,7 @@
   margin: 0 15px 30px;
   background: gray;
   border-radius: 50%;
+  cursor: url('../js/molot.png'),auto;
+  
 }
+
